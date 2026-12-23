@@ -1,0 +1,22 @@
+# Week 3 - SQLite Expense Tracker
+
+## Features
+- SQLite database creation
+- Add expenses
+- View all expenses
+- Category-wise expense totals
+- Import expenses from CSV
+- Command-line arguments using argparse
+- Error handling using try-except
+
+## Files
+- db.py
+- main.py
+- expenses.csv
+- expenses.db
+
+## Technologies Used
+- Python
+- SQLite
+- CSV
+- Argparse
