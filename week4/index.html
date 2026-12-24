@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Dashboard</title>
+</head>
+<body>
+    <h1>Personal Expense Dashboard</h1>
+
+    <h2>Add New Expense</h2>
+    <form method="POST" action="/">
+        <input type="date" name="date" required>
+        <input type="text" name="category" placeholder="Category" required>
+        <input type="text" name="description" placeholder="Description" required>
+        <input type="number" name="amount" placeholder="Amount" min="1" required>
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <h2>Filter by Month</h2>
+    <form method="GET" action="/">
+        <input type="month" name="month" value="{{ month }}">
+        <button type="submit">Filter</button>
+        <a href="/">Clear Filter</a>
+    </form>
+
+    <h2>Total Spent: Rs. {{ total_spent }}</h2>
+
+    <h2>Category Totals</h2>
+    <table border="1">
+        <tr><th>Category</th><th>Total</th></tr>
+        {% for category, total in totals %}
+        <tr><td>{{ category }}</td><td>Rs. {{ total }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>All Expenses</h2>
+    <table border="1">
+        <tr>
+            <th>Date</th><th>Category</th><th>Description</th><th>Amount</th>
+        </tr>
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense[1] }}</td>
+            <td>{{ expense[2] }}</td>
+            <td>{{ expense[3] }}</td>
+            <td>Rs. {{ expense[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
